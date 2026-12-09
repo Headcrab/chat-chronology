@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Хронология чатов ChatGPT",
+  "description": "Онлайн-история чатов ChatGPT с поиском и календарём.",
+  "version": "1.4.0",
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["model.js", "i18n.js", "history.js", "view.js", "content.js"],
+      "css": ["integration.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
